@@ -4,7 +4,11 @@ import os
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from groq import Groq
+from dotenv import load_dotenv
+import os
+load_dotenv()
 
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 # ── Config ──────────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="BookAI",
@@ -15,7 +19,6 @@ st.set_page_config(
 
 FILE_NAME    = "books.csv"
 PLACEHOLDER  = "https://via.placeholder.com/200x280?text=No+Cover"
-GROQ_API_KEY = ""
 client       = Groq(api_key=GROQ_API_KEY)
 
 # ── CSS ──────────────────────────────────────────────────────────────────────
